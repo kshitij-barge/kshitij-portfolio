@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Define a CSS variable for Navbar height */
+:root {
+  --navbar-height: 100px; /* Default for mobile, adjust as needed */
+}
+
+@media (min-width: 640px) { /* Tailwind's sm breakpoint */
+  :root {
+    --navbar-height: 80px; /* Adjust for larger screens */
+  }
+}
+
+/* Global Styles */
+body {
+  font-family: 'Space Mono', monospace; /* Default body font */
+  background-color: var(--tw-colors-primary); /* Use new primary color */
+  color: var(--tw-colors-textLight); /* Use new textLight color */
+  overflow-x: hidden; /* Prevent horizontal scroll issues */
+  min-height: 100vh;
+  position: relative;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Oxanium', cursive; /* Headings font */
+}
+
+/* Ensure Canvas fills its parent container */
+canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* Custom Scrollbar (adjusted for new dark theme) */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--tw-colors-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--tw-colors-complementary); /* Teal thumb */
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--tw-colors-accent); /* Orange on hover */
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom utility for line-clamp if not using plugin */
+.line-clamp-3 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
